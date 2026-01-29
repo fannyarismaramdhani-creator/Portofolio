@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Fannya R</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+
+      * {
+        font-family: "Quicksand", sans-serif;
+      }
+
+      .font-heading {
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fff5ee;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #deb887;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d2691e;
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse-soft {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      .animate-pulse-soft:hover {
+        animation: pulse-soft 0.5s ease-in-out;
+      }
+
+      /* Photo Frame Styles */
+      .photo-frame {
+        position: relative;
+        border-radius: 50%;
+        padding: 8px;
+        background: linear-gradient(135deg, #ffb6c1, #deb887, #ffdab9);
+        box-shadow: 0 10px 40px rgba(222, 184, 135, 0.3);
+      }
+
+      .photo-frame::before {
+        content: "";
+        position: absolute;
+        inset: -3px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ffb6c1, #deb887, #ffdab9, #ffb6c1);
+        z-index: -1;
+        animation: spin 8s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .photo-inner {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(135deg, #fff5ee, #ffdab9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.5s ease;
+      }
+
+      .photo-frame:hover .photo-inner {
+        transform: scale(1.05) rotate(5deg);
+      }
+
+      /* Sparkle decorations */
+      .sparkle {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #ffb6c1;
+        border-radius: 50%;
+        animation: sparkle 2s ease-in-out infinite;
+      }
+
+      /* Progress bar animation */
+      .skill-bar {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-bar::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        100% {
+          left: 100%;
+        }
+      }
+
+      /* Card hover effects */
+      .portfolio-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .portfolio-card:hover {
+        transform: translateY(-10px) rotate(1deg);
+      }
+
+      /* Sidebar */
+      .sidebar {
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      /* Section transitions */
+      section {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out forwards;
+      }
+
+      section:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      section:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      section:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      section:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      section:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      /* Button styles */
+      .btn-primary {
+        background: linear-gradient(135deg, #ffb6c1, #deb887);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s ease;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+      }
+
+      /* Decorative elements */
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.5;
+        z-index: -1;
+      }
+
+      /* Nav active state */
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ffb6c1, #deb887);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Form styles */
+      .form-input {
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .form-input:focus {
+        border-color: #ffb6c1;
+        box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.2);
+      }
+
+      /* Cute icons */
+      .icon-bounce:hover {
+        animation: bounce 0.5s ease;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body class="h-full bg-gradient-to-br from-amber-50 via-pink-50 to-orange-50">
+    <!-- Decorative Blobs -->
+    <div class="blob w-64 h-64 bg-pink-200 top-20 left-10 fixed"></div>
+    <div class="blob w-48 h-48 bg-amber-200 top-40 right-20 fixed"></div>
+    <div class="blob w-56 h-56 bg-orange-200 bottom-20 left-1/4 fixed"></div>
+    <!-- Mobile Sidebar -->
+    <div
+      id="sidebar"
+      class="sidebar fixed inset-y-0 left-0 w-72 bg-white/95 backdrop-blur-lg shadow-2xl z-50 transform -translate-x-full lg:hidden"
+    >
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-8">
+          <span class="font-heading font-bold text-2xl text-amber-800"
+            >✨ Menu</span
+          >
+          <button
+            onclick="toggleSidebar()"
+            class="p-2 rounded-full bg-pink-100 text-pink-600 hover:bg-pink-200 transition"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewbox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <!-- Search in Sidebar -->
+        <div class="relative mb-6">
+          <input
+            type="text"
+            placeholder="Cari..."
+            class="w-full px-4 py-3 rounded-full bg-amber-50 border-2 border-amber-200 focus:border-pink-300 outline-none text-amber-800 placeholder-amber-400"
+          />
+          <svg
+            class="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 text-amber-400"
+            fill="none"
+            stroke="currentColor"
+            viewbox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+        </div>
+        <nav class="space-y-3">
+          <a
+            href="#home"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-pink-100 to-amber-100 text-amber-800 font-semibold"
+          >
+            <span>🏠</span> Beranda
+          </a>
+          <a
+            href="#about"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-amber-700 font-medium transition"
+          >
+            <span>👋</span> Tentang
+          </a>
+          <a
+            href="#skills"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-amber-700 font-medium transition"
+          >
+            <span>⭐</span> Keahlian
+          </a>
+          <a
+            href="#portfolio"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-amber-700 font-medium transition"
+          >
+            <span>📁</span> Portofolio
+          </a>
+          <a
+            href="#experience"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-amber-700 font-medium transition"
+          >
+            <span>🏆</span> Pengalaman
+          </a>
+          <a
+            href="#contact"
+            onclick="toggleSidebar()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-pink-50 text-amber-700 font-medium transition"
+          >
+            <span>💌</span> Kontak
+          </a>
+        </nav>
+        <!-- Social in Sidebar -->
+        <div class="mt-8 pt-6 border-t border-amber-200">
+          <p class="text-amber-600 text-sm mb-4 font-medium">Ikuti Aku ✨</p>
+          <div class="flex gap-3">
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center text-white hover:scale-110 transition"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-white hover:scale-110 transition"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                <path
+                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                /></svg
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center text-white hover:scale-110 transition"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Overlay -->
+    <div
+      id="overlay"
+      onclick="toggleSidebar()"
+      class="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 hidden"
+    ></div>
+    <!-- Main Container -->
+    <div class="h-full overflow-auto">
+      <!-- Header/Navbar -->
+      <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-lg shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="flex items-center justify-between h-16 sm:h-20">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-2">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-amber-400 flex items-center justify-center text-white font-bold text-lg font-heading"
+              >
+                ✿
+              </div>
+              <span
+                id="logo-name"
+                class="font-heading font-bold text-lg sm:text-xl text-amber-800 hidden sm:block"
+                >Fannya Risma Ramdhani</span
+              >
+            </a>
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8">
+              <a
+                href="#home"
+                class="nav-link text-amber-800 font-semibold hover:text-pink-600 transition"
+                >Beranda</a
+              >
+              <a
+                href="#about"
+                class="nav-link text-amber-700 font-medium hover:text-pink-600 transition"
+                >Tentang</a
+              >
+              <a
+                href="#skills"
+                class="nav-link text-amber-700 font-medium hover:text-pink-600 transition"
+                >Keahlian</a
+              >
+              <a
+                href="#portfolio"
+                class="nav-link text-amber-700 font-medium hover:text-pink-600 transition"
+                >Portofolio</a
+              >
+              <a
+                href="#experience"
+                class="nav-link text-amber-700 font-medium hover:text-pink-600 transition"
+                >Pengalaman</a
+              >
+              <a
+                href="#contact"
+                class="nav-link text-amber-700 font-medium hover:text-pink-600 transition"
+                >Kontak</a
+              >
+            </nav>
+            <!-- Search Bar Desktop -->
+            <div class="hidden md:flex items-center gap-4">
+              <div class="relative">
+                <input
+                  id="search-input"
+                  type="text"
+                  placeholder="Cari..."
+                  class="w-40 lg:w-48 px-4 py-2 rounded-full bg-amber-50 border-2 border-amber-200 focus:border-pink-300 focus:w-56 outline-none text-sm text-amber-800 placeholder-amber-400 transition-all"
+                />
+                <svg
+                  class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-amber-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button
+              onclick="toggleSidebar()"
+              class="lg:hidden p-2 rounded-xl bg-pink-100 text-pink-600 hover:bg-pink-200 transition"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main>
+        <!-- Hero Section -->
+        <section
+          id="home"
+          class="min-h-screen flex items-center py-16 sm:py-20 relative overflow-hidden"
+        >
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+            <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+              <!-- Photo -->
+              <div class="flex-shrink-0 order-1 lg:order-2">
+                <div class="photo-frame animate-float relative">
+                  <!-- Sparkles -->
+                  <div
+                    class="sparkle -top-2 -right-2"
+                    style="animation-delay: 0s"
+                  ></div>
+                  <div
+                    class="sparkle -bottom-1 -left-3"
+                    style="animation-delay: 0.5s"
+                  ></div>
+                  <div
+                    class="sparkle top-1/2 -right-4"
+                    style="animation-delay: 1s"
+                  ></div>
+                  <div class="photo-inner">
+                    <img
+                      src="Fannya.jpeg"
+                      alt="Foto Aku"
+                      class="w-48 h-48 mx-auto rounded-full object-cover shadow-xl"
+                    />
+                  </div>
+                </div>
+              </div>
+              <!-- Content -->
+              <div class="flex-1 text-center lg:text-left order-2 lg:order-1">
+                <div
+                  class="inline-block px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-semibold text-sm mb-4"
+                >
+                  ✨ Selamat Datang!
+                </div>
+                <h1
+                  class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-amber-800 mb-4 leading-tight"
+                >
+                  Hai, Aku
+                  <span
+                    id="hero-name"
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-amber-500"
+                    >Fannya Risma Ramdhani</span
+                  >
+                  👋
+                </h1>
+                <p
+                  id="hero-tagline"
+                  class="text-xl sm:text-2xl text-amber-700 font-medium mb-6"
+                >
+                  Pelajar SMA yang Kreatif &amp; Penuh Semangat ✿
+                </p>
+                <p class="text-amber-600 text-lg mb-8 max-w-lg mx-auto lg:mx-0">
+                  Aku suka belajar hal baru, berkreasi, dan berbagi. Yuk,
+                  kenalan lebih dekat dan lihat karya-karyaku! 🌸
+                </p>
+                <div
+                  class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+                >
+                  <a
+                    href="#portfolio"
+                    class="btn-primary px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg"
+                  >
+                    Lihat Portofolio 📁
+                  </a>
+                  <a
+                    href="#contact"
+                    class="px-8 py-4 rounded-full bg-white border-2 border-amber-300 text-amber-700 font-bold text-lg hover:border-pink-400 hover:text-pink-600 transition shadow-lg"
+                  >
+                    Hubungi Aku 💌
+                  </a>
+                </div>
+                <!-- Quick Stats -->
+                <div class="flex justify-center lg:justify-start gap-8 mt-10">
+                  <div class="text-center">
+                    <div class="font-heading font-bold text-3xl text-pink-500">
+                      10+
+                    </div>
+                    <div class="text-amber-600 text-sm">Proyek</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-heading font-bold text-3xl text-amber-500">
+                      5+
+                    </div>
+                    <div class="text-amber-600 text-sm">Prestasi</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-heading font-bold text-3xl text-pink-500">
+                      ∞
+                    </div>
+                    <div class="text-amber-600 text-sm">Semangat</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Scroll Indicator -->
+          <div
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+          >
+            <a
+              href="#about"
+              class="flex flex-col items-center text-amber-400 hover:text-pink-500 transition"
+            >
+              <span class="text-sm mb-2">Scroll</span>
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewbox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                /></svg
+            ></a>
+          </div>
+        </section>
+        <!-- About Section -->
+        <section id="about" class="py-16 sm:py-24">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+              <span
+                class="inline-block px-4 py-2 rounded-full bg-amber-100 text-amber-600 font-semibold text-sm mb-4"
+              >
+                👋 Tentang Aku
+              </span>
+              <h2
+                class="font-heading font-bold text-3xl sm:text-4xl text-amber-800"
+              >
+                Kenalan Yuk!
+              </h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+              <!-- About Content -->
+              <div
+                class="bg-white/70 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100"
+              >
+                <h3
+                  class="font-heading font-bold text-2xl text-amber-800 mb-4 flex items-center gap-2"
+                >
+                  <span class="text-3xl">🌸</span> Siapa Aku?
+                </h3>
+                <p id="about-text" class="text-amber-700 leading-relaxed mb-6">
+                  Hai! Aku adalah pelajar SMA yang punya passion di bidang
+                  kreatif dan teknologi. Aku senang belajar hal-hal baru,
+                  terutama yang berhubungan dengan desain dan pengembangan web.
+                  Di waktu luang, aku suka menggambar, menulis, dan eksplor
+                  ide-ide kreatif lainnya!
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-pink-50 rounded-2xl p-4">
+                    <div class="text-2xl mb-2">📚</div>
+                    <div class="font-semibold text-amber-800">Pendidikan</div>
+                    <div class="text-amber-600 text-sm">
+                      <div class="text-amber-600 text-sm">
+                        <ul class="list-disc list-inside space-y-1">
+                          <li>SD Budi Luhur Cimahi (2014–2017)</li>
+                          <li>SDN Cigadung Subang (2017-2020)</li>
+                          <li>SMPN 1 Subang (2020-2023)</li>
+                          <li>SMAN 1 Subang (2023-2026)</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-amber-50 rounded-2xl p-4">
+                    <div class="text-2xl mb-2">📍</div>
+                    <div class="font-semibold text-amber-800">Lokasi</div>
+                    <div class="text-amber-600 text-sm">
+                      Kelurahan Cigadung, Kecamatan Subang, Kabupaten Subang,
+                      Provinsi Jawa Barat, Indonesia
+                    </div>
+                  </div>
+                  <div class="bg-orange-50 rounded-2xl p-4">
+                    <div class="text-2xl mb-2">💖</div>
+                    <div class="font-semibold text-amber-800">Hobi</div>
+                    <div class="text-amber-600 text-sm">
+                      Coding, olahraga, menonton,dan bermain game
+                    </div>
+                  </div>
+                  <div class="bg-rose-50 rounded-2xl p-4">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <div class="font-semibold text-amber-800">Tujuan</div>
+                    <div class="text-amber-600 text-sm">
+                      Menjadi seseorang yang sukses di dunia & akhirat
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Values -->
+              <div class="space-y-6">
+                <div
+                  class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-pink-100 portfolio-card"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center text-white text-2xl flex-shrink-0"
+                    >
+                      💡
+                    </div>
+                    <div>
+                      <h4
+                        class="font-heading font-bold text-lg text-amber-800 mb-2"
+                      >
+                        Kreativitas
+                      </h4>
+                      <p class="text-amber-600">
+                        Selalu mencari cara baru dan unik untuk mengekspresikan
+                        ide-ide melalui karya visual.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-amber-100 portfolio-card"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-white text-2xl flex-shrink-0"
+                    >
+                      📖
+                    </div>
+                    <div>
+                      <h4
+                        class="font-heading font-bold text-lg text-amber-800 mb-2"
+                      >
+                        Pembelajar Aktif
+                      </h4>
+                      <p class="text-amber-600">
+                        Antusias mempelajari skill baru dan selalu update dengan
+                        tren terkini.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-orange-100 portfolio-card"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-orange-500 flex items-center justify-center text-white text-2xl flex-shrink-0"
+                    >
+                      🤝
+                    </div>
+                    <div>
+                      <h4
+                        class="font-heading font-bold text-lg text-amber-800 mb-2"
+                      >
+                        Kolaboratif
+                      </h4>
+                      <p class="text-amber-600">
+                        Suka bekerja sama dalam tim dan berbagi pengetahuan
+                        dengan teman-teman.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 sm:py-24 bg-white/50">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+              <span
+                class="inline-block px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-semibold text-sm mb-4"
+              >
+                ⭐ Keahlian
+              </span>
+              <h2
+                class="font-heading font-bold text-3xl sm:text-4xl text-amber-800"
+              >
+                Apa yang Aku Bisa?
+              </h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+              <!-- Hard Skills -->
+              <div
+                class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100"
+              >
+                <h3
+                  class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                >
+                  <span
+                    class="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center"
+                    >💻</span
+                  >
+                  Hard Skills
+                </h3>
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex justify-between mb-2">
+                      <span class="font-medium text-amber-700"
+                        >HTML &amp; CSS</span
+                      >
+                      <span class="text-pink-500 font-semibold">85%</span>
+                    </div>
+                    <div class="h-3 bg-pink-100 rounded-full overflow-hidden">
+                      <div
+                        class="skill-bar h-full bg-gradient-to-r from-pink-400 to-pink-500 rounded-full"
+                        style="width: 85%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-2">
+                      <span class="font-medium text-amber-700">JavaScript</span>
+                      <span class="text-amber-500 font-semibold">70%</span>
+                    </div>
+                    <div class="h-3 bg-amber-100 rounded-full overflow-hidden">
+                      <div
+                        class="skill-bar h-full bg-gradient-to-r from-amber-400 to-amber-500 rounded-full"
+                        style="width: 70%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-2">
+                      <span class="font-medium text-amber-700"
+                        >Canva Design</span
+                      >
+                      <span class="text-orange-500 font-semibold">90%</span>
+                    </div>
+                    <div class="h-3 bg-orange-100 rounded-full overflow-hidden">
+                      <div
+                        class="skill-bar h-full bg-gradient-to-r from-orange-400 to-orange-500 rounded-full"
+                        style="width: 90%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-2">
+                      <span class="font-medium text-amber-700">Figma</span>
+                      <span class="text-rose-500 font-semibold">75%</span>
+                    </div>
+                    <div class="h-3 bg-rose-100 rounded-full overflow-hidden">
+                      <div
+                        class="skill-bar h-full bg-gradient-to-r from-rose-400 to-rose-500 rounded-full"
+                        style="width: 75%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-2">
+                      <span class="font-medium text-amber-700"
+                        >Microsoft Office</span
+                      >
+                      <span class="text-pink-500 font-semibold">88%</span>
+                    </div>
+                    <div class="h-3 bg-pink-100 rounded-full overflow-hidden">
+                      <div
+                        class="skill-bar h-full bg-gradient-to-r from-pink-400 to-amber-400 rounded-full"
+                        style="width: 88%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Soft Skills -->
+              <div
+                class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-amber-100"
+              >
+                <h3
+                  class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                >
+                  <span
+                    class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center"
+                    >🌟</span
+                  >
+                  Soft Skills
+                </h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div
+                    class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">🎨</div>
+                    <div class="font-semibold text-amber-800">Kreativitas</div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">💬</div>
+                    <div class="font-semibold text-amber-800">Komunikasi</div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">👥</div>
+                    <div class="font-semibold text-amber-800">Kerja Tim</div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-rose-50 to-rose-100 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">⏰</div>
+                    <div class="font-semibold text-amber-800">
+                      Manajemen Waktu
+                    </div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-pink-50 to-amber-50 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">🔍</div>
+                    <div class="font-semibold text-amber-800">
+                      Problem Solving
+                    </div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-5 text-center portfolio-card"
+                  >
+                    <div class="text-4xl mb-3">📚</div>
+                    <div class="font-semibold text-amber-800">Fast Learner</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-16 sm:py-24">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+              <span
+                class="inline-block px-4 py-2 rounded-full bg-amber-100 text-amber-600 font-semibold text-sm mb-4"
+              >
+                📁 Portofolio
+              </span>
+              <h2
+                class="font-heading font-bold text-3xl sm:text-4xl text-amber-800"
+              >
+                Karya-Karyaku
+              </h2>
+              <p class="text-amber-600 mt-4 max-w-2xl mx-auto">
+                Berikut adalah beberapa proyek dan karya yang sudah aku buat
+                selama belajar ✨
+              </p>
+            </div>
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+              <button
+                onclick="filterPortfolio('all')"
+                class="filter-btn active px-5 py-2 rounded-full bg-gradient-to-r from-pink-400 to-amber-400 text-white font-semibold text-sm transition"
+                data-filter="all"
+              >
+                Semua
+              </button>
+              <button
+                onclick="filterPortfolio('design')"
+                class="filter-btn px-5 py-2 rounded-full bg-white border-2 border-pink-200 text-amber-700 font-semibold text-sm hover:border-pink-400 transition"
+                data-filter="design"
+              >
+                🎨 Desain
+              </button>
+              <button
+                onclick="filterPortfolio('web')"
+                class="filter-btn px-5 py-2 rounded-full bg-white border-2 border-pink-200 text-amber-700 font-semibold text-sm hover:border-pink-400 transition"
+                data-filter="web"
+              >
+                💻 Web
+              </button>
+              <button
+                onclick="filterPortfolio('other')"
+                class="filter-btn px-5 py-2 rounded-full bg-white border-2 border-pink-200 text-amber-700 font-semibold text-sm hover:border-pink-400 transition"
+                data-filter="other"
+              >
+                📝 Lainnya
+              </button>
+            </div>
+            <!-- Portfolio Grid -->
+            <div
+              id="portfolio-grid"
+              class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              <!-- Project 1 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-pink-100"
+                data-category="design"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-pink-200 via-pink-300 to-amber-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">🎨</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold mb-3"
+                    >Desain</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    Poster
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Desain poster "Jangan Merokok" untuk tugas menggunakan
+                    Canva.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >Canva</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >Poster</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Project 2 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-amber-100"
+                data-category="web"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-amber-200 via-orange-200 to-pink-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">💻</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-600 text-xs font-semibold mb-3"
+                    >Web</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    Website Profil Kelas
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Website sederhana berisi profil dan galeri kegiatan kelas
+                    XI.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >HTML</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >CSS</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Project 3 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-orange-100"
+                data-category="design"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-orange-200 via-amber-200 to-pink-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">📱</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-semibold mb-3"
+                    >Desain</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    UI Design Aplikasi
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Mockup desain aplikasi untuk tugas projek sekolah dengan
+                    Figma.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >Figma</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >UI/UX</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Project 4 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-rose-100"
+                data-category="other"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-rose-200 via-pink-200 to-amber-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">📊</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-600 text-xs font-semibold mb-3"
+                    >Presentasi</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    Slide Presentasi Kreatif
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Template presentasi interaktif untuk tugas kelompok.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >PowerPoint</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >Canva</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Project 5 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-pink-100"
+                data-category="design"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-pink-200 via-rose-200 to-orange-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">🖼️</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-600 text-xs font-semibold mb-3"
+                    >Desain</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    Feed Instagram OSIS
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Desain konten sosial media untuk akun OSIS sekolah.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >Canva</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >Social Media</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Project 6 -->
+              <div
+                class="portfolio-card portfolio-item bg-white rounded-3xl overflow-hidden shadow-xl border border-amber-100"
+                data-category="other"
+              >
+                <div
+                  class="h-48 bg-gradient-to-br from-amber-200 via-pink-200 to-rose-200 flex items-center justify-center"
+                >
+                  <div class="text-6xl">✍️</div>
+                </div>
+                <div class="p-6">
+                  <span
+                    class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-600 text-xs font-semibold mb-3"
+                    >Tulisan</span
+                  >
+                  <h4
+                    class="font-heading font-bold text-lg text-amber-800 mb-2"
+                  >
+                    Artikel Blog Pribadi
+                  </h4>
+                  <p class="text-amber-600 text-sm mb-4">
+                    Kumpulan tulisan tentang tips belajar dan pengalaman
+                    sekolah.
+                  </p>
+                  <div class="flex gap-2">
+                    <span
+                      class="px-3 py-1 rounded-full bg-amber-50 text-amber-600 text-xs"
+                      >Writing</span
+                    >
+                    <span
+                      class="px-3 py-1 rounded-full bg-pink-50 text-pink-600 text-xs"
+                      >Blog</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 sm:py-24 bg-white/50">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+              <span
+                class="inline-block px-4 py-2 rounded-full bg-pink-100 text-pink-600 font-semibold text-sm mb-4"
+              >
+                🏆 Pengalaman &amp; Prestasi
+              </span>
+              <h2
+                class="font-heading font-bold text-3xl sm:text-4xl text-amber-800"
+              >
+                Perjalananku
+              </h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+              <!-- Experience Timeline -->
+              <div
+                class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100"
+              >
+                <h3
+                  class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                >
+                  <span
+                    class="w-10 h-10 rounded-xl bg-pink-100 flex items-center justify-center"
+                    >📋</span
+                  >
+                  Pengalaman Organisasi
+                </h3>
+                <div class="space-y-6">
+                  <div class="relative pl-8 border-l-2 border-pink-200">
+                    <div
+                      class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-pink-400"
+                    ></div>
+                    <div class="bg-pink-50 rounded-2xl p-4">
+                      <span class="text-pink-500 text-sm font-semibold"
+                        >2026 - Sekarang</span
+                      >
+                      <h4 class="font-heading font-bold text-amber-800 mt-1">
+                        Anggota OSIS
+                      </h4>
+                      <p class="text-amber-600 text-sm mt-2">
+                        Divisi Hubungan Masyarakat - mengelola sosial media dan
+                        publikasi sekolah.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="relative pl-8 border-l-2 border-amber-200">
+                    <div
+                      class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-amber-400"
+                    ></div>
+                    <div class="bg-amber-50 rounded-2xl p-4">
+                      <span class="text-amber-500 text-sm font-semibold"
+                        >2023 - 2024</span
+                      >
+                      <h4 class="font-heading font-bold text-amber-800 mt-1">
+                        Ketua Ekstrakurikuler Desain
+                      </h4>
+                      <p class="text-amber-600 text-sm mt-2">
+                        Memimpin kegiatan dan workshop desain grafis untuk
+                        anggota ekskul.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="relative pl-8 border-l-2 border-orange-200">
+                    <div
+                      class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-orange-400"
+                    ></div>
+                    <div class="bg-orange-50 rounded-2xl p-4">
+                      <span class="text-orange-500 text-sm font-semibold"
+                        >2023</span
+                      >
+                      <h4 class="font-heading font-bold text-amber-800 mt-1">
+                        Panitia Pentas Seni
+                      </h4>
+                      <p class="text-amber-600 text-sm mt-2">
+                        Divisi Publikasi - membuat desain poster dan dekorasi
+                        acara.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Achievements -->
+              <div
+                class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-amber-100"
+              >
+                <h3
+                  class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                >
+                  <span
+                    class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center"
+                    >🎖️</span
+                  >
+                  Prestasi &amp; Sertifikat
+                </h3>
+                <div class="space-y-4">
+                  <div
+                    class="flex items-start gap-4 p-4 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-2xl portfolio-card"
+                  >
+                    <div
+                      class="w-12 h-12 rounded-xl bg-yellow-400 flex items-center justify-center text-2xl flex-shrink-0"
+                    >
+                      🥇
+                    </div>
+                    <div>
+                      <h4 class="font-heading font-bold text-amber-800">
+                        Juara 1 Lomba Desain Poster
+                      </h4>
+                      <p class="text-amber-600 text-sm">
+                        Tingkat Kabupaten - 2024
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-start gap-4 p-4 bg-gradient-to-r from-gray-50 to-pink-50 rounded-2xl portfolio-card"
+                  >
+                    <div
+                      class="w-12 h-12 rounded-xl bg-gray-400 flex items-center justify-center text-2xl flex-shrink-0"
+                    >
+                      🥈
+                    </div>
+                    <div>
+                      <h4 class="font-heading font-bold text-amber-800">
+                        Juara 2 Web Design Competition
+                      </h4>
+                      <p class="text-amber-600 text-sm">
+                        Tingkat Sekolah - 2024
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-start gap-4 p-4 bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl portfolio-card"
+                  >
+                    <div
+                      class="w-12 h-12 rounded-xl bg-orange-400 flex items-center justify-center text-2xl flex-shrink-0"
+                    >
+                      🥉
+                    </div>
+                    <div>
+                      <h4 class="font-heading font-bold text-amber-800">
+                        Juara 3 Lomba Karya Tulis
+                      </h4>
+                      <p class="text-amber-600 text-sm">Tingkat Kota - 2023</p>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-start gap-4 p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl portfolio-card"
+                  >
+                    <div
+                      class="w-12 h-12 rounded-xl bg-pink-400 flex items-center justify-center text-2xl flex-shrink-0"
+                    >
+                      📜
+                    </div>
+                    <div>
+                      <h4 class="font-heading font-bold text-amber-800">
+                        Sertifikat Canva Pro
+                      </h4>
+                      <p class="text-amber-600 text-sm">
+                        Canva Design School - 2024
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 sm:py-24">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-12">
+              <span
+                class="inline-block px-4 py-2 rounded-full bg-amber-100 text-amber-600 font-semibold text-sm mb-4"
+              >
+                💌 Kontak
+              </span>
+              <h2
+                class="font-heading font-bold text-3xl sm:text-4xl text-amber-800"
+              >
+                Yuk, Ngobrol!
+              </h2>
+              <p class="text-amber-600 mt-4 max-w-2xl mx-auto">
+                Ada pertanyaan atau mau berkolaborasi? Jangan ragu untuk
+                menghubungi aku! 💕
+              </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+              <!-- Contact Form -->
+              <div
+                class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100"
+              >
+                <h3
+                  class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                >
+                  <span class="text-2xl">📝</span> Kirim Pesan
+                </h3>
+                <form
+                  id="contact-form"
+                  onsubmit="handleSubmit(event)"
+                  class="space-y-5"
+                >
+                  <div>
+                    <label
+                      for="name"
+                      class="block text-amber-700 font-medium mb-2"
+                      >Nama Kamu</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      required
+                      placeholder="Masukkan namamu..."
+                      class="form-input w-full px-5 py-3 rounded-xl bg-amber-50 outline-none text-amber-800 placeholder-amber-400"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-amber-700 font-medium mb-2"
+                      >Email</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      placeholder="email@contoh.com"
+                      class="form-input w-full px-5 py-3 rounded-xl bg-amber-50 outline-none text-amber-800 placeholder-amber-400"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="subject"
+                      class="block text-amber-700 font-medium mb-2"
+                      >Subjek</label
+                    >
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      required
+                      placeholder="Tentang apa?"
+                      class="form-input w-full px-5 py-3 rounded-xl bg-amber-50 outline-none text-amber-800 placeholder-amber-400"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="message"
+                      class="block text-amber-700 font-medium mb-2"
+                      >Pesan</label
+                    >
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="4"
+                      required
+                      placeholder="Tulis pesanmu di sini..."
+                      class="form-input w-full px-5 py-3 rounded-xl bg-amber-50 outline-none text-amber-800 placeholder-amber-400 resize-none"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn-primary w-full py-4 rounded-xl text-white font-bold text-lg"
+                  >
+                    Kirim Pesan 💌
+                  </button>
+                </form>
+                <!-- Success Message -->
+                <div
+                  id="success-message"
+                  class="hidden mt-6 p-6 bg-green-50 rounded-2xl text-center"
+                >
+                  <div class="text-5xl mb-3">🎉</div>
+                  <h4 class="font-heading font-bold text-green-700 text-lg">
+                    Pesan Terkirim!
+                  </h4>
+                  <p class="text-green-600 text-sm">
+                    Terima kasih sudah menghubungi. Aku akan segera membalas! 💕
+                  </p>
+                </div>
+              </div>
+              <!-- Contact Info -->
+              <div class="space-y-6">
+                <div
+                  class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-amber-100"
+                >
+                  <h3
+                    class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                  >
+                    <span class="text-2xl">📞</span> Info Kontak
+                  </h3>
+                  <div class="space-y-4">
+                    <a
+                      href="#"
+                      class="flex items-center gap-4 p-4 bg-pink-50 rounded-2xl hover:bg-pink-100 transition group"
+                    >
+                      <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-500 flex items-center justify-center text-white text-xl"
+                      >
+                        📧
+                      </div>
+                      <div>
+                        <div class="text-amber-600 text-sm">Email</div>
+                        <div
+                          id="contact-email"
+                          class="font-semibold text-amber-800 group-hover:text-pink-600 transition"
+                        >
+                          fannyarismaramdhani@email.com
+                        </div>
+                      </div></a
+                    >
+                    <a
+                      href="#"
+                      class="flex items-center gap-4 p-4 bg-green-50 rounded-2xl hover:bg-green-100 transition group"
+                    >
+                      <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-500 flex items-center justify-center text-white text-xl"
+                      >
+                        💬
+                      </div>
+                      <div>
+                        <div class="text-amber-600 text-sm">WhatsApp</div>
+                        <div
+                          id="contact-whatsapp"
+                          class="font-semibold text-amber-800 group-hover:text-green-600 transition"
+                        >
+                          +62 812-2411-2972
+                        </div>
+                      </div></a
+                    >
+                    <a
+                      href="#"
+                      class="flex items-center gap-4 p-4 bg-amber-50 rounded-2xl hover:bg-amber-100 transition group"
+                    >
+                      <div
+                        class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 flex items-center justify-center text-white text-xl"
+                      >
+                        📍
+                      </div>
+                      <div>
+                        <div class="text-amber-600 text-sm">Lokasi</div>
+                        <div class="font-semibold text-amber-800">
+                          Subang, Jawa Barat, Indonesia
+                        </div>
+                      </div></a
+                    >
+                  </div>
+                </div>
+                <!-- Social Media -->
+                <div
+                  class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-pink-100"
+                >
+                  <h3
+                    class="font-heading font-bold text-xl text-amber-800 mb-6 flex items-center gap-2"
+                  >
+                    <span class="text-2xl">🌐</span> Media Sosial
+                  </h3>
+                  <div class="grid grid-cols-2 gap-4">
+                    <a
+                      href="#"
+                      class="flex items-center gap-3 p-4 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl text-white hover:scale-105 transition"
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                        /></svg
+                      ><span class="font-semibold">Instagram</span>
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-3 p-4 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl text-white hover:scale-105 transition"
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                        /></svg
+                      ><span class="font-semibold">LinkedIn</span>
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-3 p-4 bg-gradient-to-r from-gray-700 to-gray-800 rounded-2xl text-white hover:scale-105 transition"
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                        /></svg
+                      ><span class="font-semibold">GitHub</span>
+                    </a>
+                    <a
+                      href="#"
+                      class="flex items-center gap-3 p-4 bg-gradient-to-r from-sky-400 to-sky-500 rounded-2xl text-white hover:scale-105 transition"
+                    >
+                      <svg
+                        class="w-6 h-6"
+                        fill="currentColor"
+                        viewbox="0 0 24 24"
+                      >
+                        <path
+                          d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                        /></svg
+                      ><span class="font-semibold">Twitter</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Footer -->
+      <footer
+        class="bg-gradient-to-r from-amber-800 via-amber-900 to-amber-800 text-white py-12"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="grid md:grid-cols-3 gap-8 mb-8">
+            <!-- Brand -->
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <div
+                  class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-amber-400 flex items-center justify-center text-white font-bold text-lg"
+                >
+                  ✿
+                </div>
+                <span id="footer-name" class="font-heading font-bold text-xl"
+                  >Fannya Risma Ramdhani</span
+                >
+              </div>
+              <p class="text-amber-200 text-sm">
+                Pelajar SMA yang passionate di bidang desain dan teknologi.
+                Selalu siap belajar dan berkarya! ✨
+              </p>
+            </div>
+            <!-- Quick Links -->
+            <div>
+              <h4 class="font-heading font-bold text-lg mb-4">Menu Cepat</h4>
+              <div class="grid grid-cols-2 gap-2">
+                <a
+                  href="#home"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Beranda</a
+                >
+                <a
+                  href="#about"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Tentang</a
+                >
+                <a
+                  href="#skills"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Keahlian</a
+                >
+                <a
+                  href="#portfolio"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Portofolio</a
+                >
+                <a
+                  href="#experience"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Pengalaman</a
+                >
+                <a
+                  href="#contact"
+                  class="text-amber-200 hover:text-pink-300 transition text-sm"
+                  >Kontak</a
+                >
+              </div>
+            </div>
+            <!-- Social -->
+            <div>
+              <h4 class="font-heading font-bold text-lg mb-4">Ikuti Aku</h4>
+              <div class="flex gap-3">
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-pink-500 transition icon-bounce"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"
+                    /></svg
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-blue-600 transition icon-bounce"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                    /></svg
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gray-700 transition icon-bounce"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                    /></svg
+                ></a>
+                <a
+                  href="#"
+                  class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sky-500 transition icon-bounce"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-amber-700 pt-8 text-center">
+            <p class="text-amber-200 text-sm">
+              © 2026 <span id="copyright-name">Fannya Risma Ramdhani</span>.
+            </p>
+            <p class="text-amber-300/50 text-xs mt-2">Semangat yaaa ✨</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // Default configuration
+      const defaultConfig = {
+        owner_name: "Fannya Risma Ramdhani",
+        tagline: "Pelajar SMA yang Kreatif & Penuh Semangat ✿",
+        about_description:
+          "Hai! Aku adalah pelajar SMA yang punya passion di bidang kreatif dan teknologi. Aku senang belajar hal-hal baru, terutama yang berhubungan dengan desain dan pengembangan web. Di waktu luang, aku suka menggambar, menulis, dan eksplor ide-ide kreatif lainnya!",
+        email_address: "fannyarismaramdhani@email.com",
+        whatsapp_number: "+62 812-2411-2972",
+        background_color: "#FFF7ED",
+        surface_color: "#FFFFFF",
+        text_color: "#78350F",
+        primary_action_color: "#FFB6C1",
+        secondary_action_color: "#DEB887",
+      };
+
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update name
+            const name = config.owner_name || defaultConfig.owner_name;
+            document.getElementById("logo-name").textContent = name;
+            document.getElementById("hero-name").textContent = name;
+            document.getElementById("footer-name").textContent = name;
+            document.getElementById("copyright-name").textContent = name;
+
+            // Update tagline
+            const tagline = config.tagline || defaultConfig.tagline;
+            document.getElementById("hero-tagline").textContent = tagline;
+
+            // Update about text
+            const aboutText =
+              config.about_description || defaultConfig.about_description;
+            document.getElementById("about-text").textContent = aboutText;
+
+            // Update contact info
+            const email = config.email_address || defaultConfig.email_address;
+            document.getElementById("contact-email").textContent = email;
+
+            const whatsapp =
+              config.whatsapp_number || defaultConfig.whatsapp_number;
+            document.getElementById("contact-whatsapp").textContent = whatsapp;
+
+            // Update colors
+            const bgColor =
+              config.background_color || defaultConfig.background_color;
+            const surfaceColor =
+              config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryColor =
+              config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryColor =
+              config.secondary_action_color ||
+              defaultConfig.secondary_action_color;
+
+            document.documentElement.style.setProperty("--bg-color", bgColor);
+            document.documentElement.style.setProperty(
+              "--surface-color",
+              surfaceColor,
+            );
+            document.documentElement.style.setProperty(
+              "--text-color",
+              textColor,
+            );
+            document.documentElement.style.setProperty(
+              "--primary-color",
+              primaryColor,
+            );
+            document.documentElement.style.setProperty(
+              "--secondary-color",
+              secondaryColor,
+            );
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () =>
+                  config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                },
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => {
+                  config.surface_color = value;
+                  window.elementSdk.setConfig({ surface_color: value });
+                },
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                },
+              },
+              {
+                get: () =>
+                  config.primary_action_color ||
+                  defaultConfig.primary_action_color,
+                set: (value) => {
+                  config.primary_action_color = value;
+                  window.elementSdk.setConfig({ primary_action_color: value });
+                },
+              },
+              {
+                get: () =>
+                  config.secondary_action_color ||
+                  defaultConfig.secondary_action_color,
+                set: (value) => {
+                  config.secondary_action_color = value;
+                  window.elementSdk.setConfig({
+                    secondary_action_color: value,
+                  });
+                },
+              },
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined,
+          }),
+          mapToEditPanelValues: (config) =>
+            new Map([
+              ["owner_name", config.owner_name || defaultConfig.owner_name],
+              ["tagline", config.tagline || defaultConfig.tagline],
+              [
+                "about_description",
+                config.about_description || defaultConfig.about_description,
+              ],
+              [
+                "email_address",
+                config.email_address || defaultConfig.email_address,
+              ],
+              [
+                "whatsapp_number",
+                config.whatsapp_number || defaultConfig.whatsapp_number,
+              ],
+            ]),
+        });
+      }
+
+      // Sidebar toggle
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        sidebar.classList.toggle("open");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // Portfolio filter
+      function filterPortfolio(category) {
+        const items = document.querySelectorAll(".portfolio-item");
+        const buttons = document.querySelectorAll(".filter-btn");
+
+        buttons.forEach((btn) => {
+          btn.classList.remove(
+            "bg-gradient-to-r",
+            "from-pink-400",
+            "to-amber-400",
+            "text-white",
+          );
+          btn.classList.add(
+            "bg-white",
+            "border-2",
+            "border-pink-200",
+            "text-amber-700",
+          );
+        });
+
+        const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+        activeBtn.classList.remove(
+          "bg-white",
+          "border-2",
+          "border-pink-200",
+          "text-amber-700",
+        );
+        activeBtn.classList.add(
+          "bg-gradient-to-r",
+          "from-pink-400",
+          "to-amber-400",
+          "text-white",
+        );
+
+        items.forEach((item) => {
+          if (category === "all" || item.dataset.category === category) {
+            item.style.display = "block";
+            item.style.animation = "fadeInUp 0.5s ease forwards";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      }
+
+      // Form submission
+      function handleSubmit(event) {
+        event.preventDefault();
+        const form = document.getElementById("contact-form");
+        const successMsg = document.getElementById("success-message");
+
+        form.style.display = "none";
+        successMsg.classList.remove("hidden");
+
+        setTimeout(() => {
+          form.style.display = "block";
+          successMsg.classList.add("hidden");
+          form.reset();
+        }, 4000);
+      }
+
+      // Search functionality
+      document
+        .getElementById("search-input")
+        .addEventListener("input", function (e) {
+          const query = e.target.value.toLowerCase();
+          const sections = [
+            "home",
+            "about",
+            "skills",
+            "portfolio",
+            "experience",
+            "contact",
+          ];
+
+          if (query.length > 2) {
+            sections.forEach((section) => {
+              const el = document.getElementById(section);
+              if (el && el.textContent.toLowerCase().includes(query)) {
+                el.scrollIntoView({ behavior: "smooth" });
+                return;
+              }
+            });
+          }
+        });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Active nav link on scroll
+      window.addEventListener("scroll", function () {
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        let current = "";
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 100;
+          if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+          }
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9c38a07415c158ef',t:'MTc2OTM1MzA4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
